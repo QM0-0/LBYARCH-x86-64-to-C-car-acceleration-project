@@ -1,20 +1,15 @@
+#include <conio.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 #include "acceleration.h"
 #include "reference.h"
 
-#ifdef _WIN32
-#include <conio.h>
-#endif
-
 static void wait_for_key(void)
 {
-#ifdef _WIN32
     printf("\nPress any key to exit...");
     fflush(stdout);
     _getch();
-#endif
 }
 
 int main(int argc, char *argv[])
