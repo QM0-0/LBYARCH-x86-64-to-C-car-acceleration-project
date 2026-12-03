@@ -13,8 +13,8 @@ static double now_ns(void)
 #include "acceleration.h"
 #include "reference.h"
 
-#define RUNS  30     /* timed runs that are averaged              */
-#define CALLS 1000   /* calls per run, so small Y is measurable   */
+#define RUNS  30     
+#define CALLS 1000   
 
 static float random_float(float lo, float hi)
 {
