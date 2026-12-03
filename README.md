@@ -1,4 +1,4 @@
-# Car Acceleration: C and x86-64 Assembly Interface
+# Car Acceleration: C & x86-64 Assembly Interface
 
 ## Group members
 - Mark Raphael M. Daming
