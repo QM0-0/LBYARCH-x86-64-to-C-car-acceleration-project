@@ -1,8 +1,8 @@
 # Car Acceleration: C and x86-64 Assembly Interface
 
-## Group members
+## Group Member (Solo)
 - Mark Raphael M. Daming
-  
+
 ## Overview
 Computes the acceleration of Y cars stored in a Y x 3 matrix of single-precision floats
 (initial velocity in km/h, final velocity in km/h, time in seconds).
@@ -43,7 +43,7 @@ Input format: the number of cars, then one `Vi, Vf, T` row per car. T must be gr
 ## Program output with correctness check
 ![Program output](screenshots/output.png)
 
-Expected text output for the sample input:
+Text output for the sample input:
 
 ```
 Enter No. of Cars: 3
@@ -70,7 +70,11 @@ Press any key to exit...
 ```
 
 ## Execution time (assembly function only)
-Test machine: TODO (processor, Windows version, gcc version, NASM version)
+Test machine:
+- Processor: 11th Gen Intel Core i5-11400H @ 2.70 GHz
+- Operating system: Microsoft Windows 11 Home Single Language
+- Compiler: gcc 13.2.0 (MinGW-W64 x86_64-ucrt-posix-seh)
+- Assembler: NASM 2.16.01
 
 Method: random inputs with a fixed seed (Vi 0-100, Vf 100-250, T 2-20). For each Y, there are
 30 timed runs. Each run calls the function 1000 times and divides by 1000, because one call
