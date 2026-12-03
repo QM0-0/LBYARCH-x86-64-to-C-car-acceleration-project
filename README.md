@@ -1,8 +1,7 @@
 # Car Acceleration: C and x86-64 Assembly Interface
 
 ## Group members
-- Mark Raphael Daming
-- TODO: partner's name (delete this line if working alone)
+- Mark Raphael M. Daming
 
 ## Overview
 Computes the acceleration of Y cars stored in a Y x 3 matrix of single-precision floats
