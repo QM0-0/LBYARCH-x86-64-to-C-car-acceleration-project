@@ -1,9 +1,8 @@
-# Car Acceleration: C & x86-64 Assembly Interface
+# Car Acceleration: C and x86-64 Assembly Interface
 
 ## Group members
 - Mark Raphael M. Daming
-
-
+  
 ## Overview
 Computes the acceleration of Y cars stored in a Y x 3 matrix of single-precision floats
 (initial velocity in km/h, final velocity in km/h, time in seconds).
@@ -78,14 +77,32 @@ Method: random inputs with a fixed seed (Vi 0-100, Vf 100-250, T 2-20). For each
 with a small Y is too short to time reliably. Input generation, memory allocation, printing
 and checking are outside the timed region (the 1000-iteration call loop is inside it).
 
+![Benchmark output](screenshots/benchmark.png)
+
 ```
-TODO: paste the benchmark.exe output here
+Runs per size: 30, calls per run: 1000
+
+Y        Average (ns)     Min (ns)         Max (ns)         ns per car   Check
+10       15.4             15.2             15.8             1.54         PASSED (10/10)
+100      153.6            152.8            163.1            1.54         PASSED (100/100)
+1000     1541.3           1502.8           1608.2           1.54         PASSED (1000/1000)
+10000    14555.7          14033.1          15683.0          1.46         PASSED (10000/10000)
 ```
 
 ### Analysis
-TODO: write after running benchmark.exe on Windows.
+- **Linear growth.** Each tenfold increase in Y increased the average time by about tenfold:
+  15.4 to 153.6 ns (9.97x), 153.6 to 1541.3 ns (10.03x), and 1541.3 to 14555.7 ns (9.44x).
+  This matches one pass over the rows, O(Y).
+- **Cost per car** stayed at 1.54 ns for Y = 10, 100 and 1000, and was slightly lower at
+  1.46 ns for Y = 10000. We did not investigate the cause of this difference.
+- **Consistency.** For every size, the minimum and maximum were within 8% of the average.
+- **Likely bottleneck.** Each row does two `divss` instructions, which are generally much slower
+  than scalar add, subtract or multiply. We did not profile this separately.
+- **Possible improvement.** Packed SIMD (for example `divps`) could process several cars at once.
+  It was not used because the requirement is scalar SIMD.
+- **Largest size.** Y = 10000 ran without problems, averaging about 14.6 microseconds per call.
 
 ## Correctness check
 Both programs compare every assembly result with a C version of the same single-precision
-formula. The `Check` column of the benchmark output shows the result for Y = 10, 100, 1000 and 10000.
+formula. All rows matched for Y = 10, 100, 1000 and 10000.
 The sample input gives 2, 3, 5, which matches the expected output in the specification.
