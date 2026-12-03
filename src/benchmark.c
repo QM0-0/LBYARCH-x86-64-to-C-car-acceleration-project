@@ -1,13 +1,7 @@
-/* Times ONLY the assembly function for Y = 10, 100, 1000, 10000. */
-#ifndef _WIN32
-#define _POSIX_C_SOURCE 199309L
-#endif
-
 #include <stdio.h>
 #include <stdlib.h>
-
-#ifdef _WIN32
 #include <windows.h>
+
 static double now_ns(void)
 {
     LARGE_INTEGER f, c;
@@ -15,15 +9,6 @@ static double now_ns(void)
     QueryPerformanceCounter(&c);
     return (double)c.QuadPart * 1e9 / (double)f.QuadPart;
 }
-#else
-#include <time.h>
-static double now_ns(void)
-{
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (double)ts.tv_sec * 1e9 + (double)ts.tv_nsec;
-}
-#endif
 
 #include "acceleration.h"
 #include "reference.h"
@@ -41,7 +26,7 @@ int main(void)
     const size_t sizes[] = {10, 100, 1000, 10000};
     int failed = 0;
 
-    srand(12345);   /* fixed seed: repeatable inputs */
+    srand(12345); 
     printf("Runs per size: %d, calls per run: %d\n\n", RUNS, CALLS);
     printf("%-8s %-16s %-16s %-16s %-12s %s\n",
            "Y", "Average (ns)", "Min (ns)", "Max (ns)", "ns per car", "Check");
@@ -60,12 +45,12 @@ int main(void)
         }
 
         for (size_t i = 0; i < rows; i++) {
-            m[i * 3]     = random_float(0.0f, 100.0f);    /* Vi */
-            m[i * 3 + 1] = random_float(100.0f, 250.0f);  /* Vf */
-            m[i * 3 + 2] = random_float(2.0f, 20.0f);     /* T  */
+            m[i * 3]     = random_float(0.0f, 100.0f);   
+            m[i * 3 + 1] = random_float(100.0f, 250.0f);  
+            m[i * 3 + 2] = random_float(2.0f, 20.0f);    
         }
 
-        compute_acceleration(m, out, rows);   /* warm-up, not timed */
+        compute_acceleration(m, out, rows);   
 
         double total = 0.0, lo = 0.0, hi = 0.0;
         for (int run = 0; run < RUNS; run++) {
