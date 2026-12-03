@@ -1,23 +1,8 @@
-; void compute_acceleration(const float *matrix, int *out, size_t rows);
-;
-; matrix : rows x 3 single floats, row-major {Vi (km/h), Vf (km/h), T (s)}
-; out    : rows x 1 32-bit integers, acceleration in m/s^2
-;
-; acceleration = ((Vf - Vi) * 1000 / 3600) / T
-; Uses only scalar SIMD (XMM) registers and scalar single-precision
-; instructions. cvtss2si rounds to the nearest integer (default MXCSR).
-
 default rel
 
-%ifidn __OUTPUT_FORMAT__, win64
-    %define MATRIX rcx          ; Windows x64 calling convention
-    %define OUTPUT rdx
-    %define ROWS   r8
-%else
-    %define MATRIX rdi          ; System V (Linux) calling convention
-    %define OUTPUT rsi
-    %define ROWS   rdx
-%endif
+%define MATRIX rcx              ; Windows x64 calling convention
+%define OUTPUT rdx
+%define ROWS   r8
 
 section .rdata  align=4
 meters_per_km:     dd 1000.0
@@ -49,7 +34,3 @@ compute_acceleration:
 
 .done:
     ret
-
-%ifidn __OUTPUT_FORMAT__, elf64
-section .note.GNU-stack noalloc noexec nowrite progbits
-%endif
