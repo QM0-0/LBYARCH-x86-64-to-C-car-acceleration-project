@@ -1,3 +1,4 @@
+#include <conio.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
@@ -13,8 +14,8 @@ static double now_ns(void)
 #include "acceleration.h"
 #include "reference.h"
 
-#define RUNS  30     
-#define CALLS 1000   
+#define RUNS  30    
+#define CALLS 1000  
 
 static float random_float(float lo, float hi)
 {
@@ -26,7 +27,7 @@ int main(void)
     const size_t sizes[] = {10, 100, 1000, 10000};
     int failed = 0;
 
-    srand(12345); 
+    srand(12345);  
     printf("Runs per size: %d, calls per run: %d\n\n", RUNS, CALLS);
     printf("%-8s %-16s %-16s %-16s %-12s %s\n",
            "Y", "Average (ns)", "Min (ns)", "Max (ns)", "ns per car", "Check");
@@ -46,8 +47,8 @@ int main(void)
 
         for (size_t i = 0; i < rows; i++) {
             m[i * 3]     = random_float(0.0f, 100.0f);   
-            m[i * 3 + 1] = random_float(100.0f, 250.0f);  
-            m[i * 3 + 2] = random_float(2.0f, 20.0f);    
+            m[i * 3 + 1] = random_float(100.0f, 250.0f); 
+            m[i * 3 + 2] = random_float(2.0f, 20.0f);   
         }
 
         compute_acceleration(m, out, rows);   
@@ -77,5 +78,8 @@ int main(void)
         free(out);
         free(ref);
     }
+    printf("\nPress any key to exit...");
+    fflush(stdout);
+    _getch();
     return failed;
 }
