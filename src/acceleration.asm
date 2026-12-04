@@ -1,6 +1,6 @@
 default rel
 
-%define MATRIX rcx              ; Windows x64 calling convention
+%define MATRIX rcx              
 %define OUTPUT rdx
 %define ROWS   r8
 
@@ -19,16 +19,16 @@ compute_acceleration:
     movss   xmm2, [seconds_per_hour]
 
 .next_row:
-    movss   xmm0, [MATRIX + 4]      ; xmm0 = Vf (km/h)
-    subss   xmm0, [MATRIX]          ; xmm0 = Vf - Vi (km/h)
-    mulss   xmm0, xmm1              ; m/h
-    divss   xmm0, xmm2              ; m/s
-    divss   xmm0, [MATRIX + 8]      ; m/s^2
-    cvtss2si eax, xmm0              ; float -> int, round to nearest
+    movss   xmm0, [MATRIX + 4]      
+    subss   xmm0, [MATRIX]         
+    mulss   xmm0, xmm1             
+    divss   xmm0, xmm2              
+    divss   xmm0, [MATRIX + 8]     
+    cvtss2si eax, xmm0              
     mov     [OUTPUT], eax
 
-    add     MATRIX, 12              ; next row (3 floats)
-    add     OUTPUT, 4               ; next result
+    add     MATRIX, 12              
+    add     OUTPUT, 4              
     dec     ROWS
     jnz     .next_row
 
