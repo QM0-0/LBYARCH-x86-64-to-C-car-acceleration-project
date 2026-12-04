@@ -25,12 +25,12 @@ Average of 30 runs per size (each run is 1000 calls), using random inputs.
 
 ![Benchmark output](screenshots/benchmark.png)
 
-Test machine: Intel Core i5-11400H @ 2.70 GHz, Windows 11 Home Single Language,
-gcc 13.2.0, NASM 2.16.01.
+Test machine: Intel Core i5-11400H @ 2.70 GHz | Windows 11 Home Single Language |
+gcc 13.2.0, NASM 2.16.01 
 
 ## Performance analysis
 Execution time grows roughly linearly with Y: ten times more cars takes about ten times
 longer, because the function processes one row at a time in a single loop. The cost is
 about 1.5 ns per car, and even Y = 10000 averages only about 14.6 microseconds. The two
-`divss` (division) instructions per row are likely the slowest part, although this was not
+divss (division) instructions per row are likely the slowest part, although this was not
 profiled separately. All results matched the C correctness check.
